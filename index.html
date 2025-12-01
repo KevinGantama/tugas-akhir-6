@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="light-theme">
+  <div class="container">
+    <header>
+      <h1>Weather Dashboard</h1>
+      <div class="controls">
+        <button id="theme-toggle" class="btn-icon">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button id="unit-toggle" class="btn-icon">
+          °C / °F
+        </button>
+      </div>
+    </header>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Search city..."
+        autocomplete="off"
+      />
+      <ul id="suggestions" class="suggestions-list"></ul>
+      <button id="search-btn" class="btn">Search</button>
+    </div>
+
+    <!-- Favorites -->
+    <div id="favorites" class="favorites"></div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">Loading...</div>
+
+    <!-- Current Weather -->
+    <div id="current-weather" class="current-weather hidden">
+      <div class="location-time">
+        <h2 id="location">Bandung</h2>
+        <p id="timestamp">Tuesday, Nov 25, 2025 • 10:30 AM</p>
+        <p id="last-updated" class="last-updated">Last updated: just now</p>
+      </div>
+      <div class="weather-main">
+        <img id="weather-icon" src="" alt="Weather icon" />
+        <div class="temp-group">
+          <span id="temperature">28</span>°<span id="unit">C</span>
+        </div>
+        <p id="weather-desc">Partly Cloudy</p>
+        <div class="details">
+          <p>Humidity: <span id="humidity">70</span>%</p>
+          <p>Wind: <span id="wind-speed">5</span> km/h</p>
+        </div>
+      </div>
+      <button id="refresh-btn" class="btn">Refresh</button>
+    </div>
+
+    <!-- 5-Day Forecast -->
+    <div id="forecast" class="forecast hidden">
+      <h3>5-Day Forecast</h3>
+      <div id="forecast-cards" class="forecast-cards"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
